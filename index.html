@@ -53,12 +53,15 @@ footer a{color:var(--blue)}
 const products = [
   {name:"בר מים אולימפיק דיגיטלי", img:"catalog/olimpic/product.jpg",
    points:["מים קרים, חמים ורותחים (EXTRA HOT)","צג דיגיטלי וטיימר הפעלה וכיבוי","נעילת ילדים על המים החמים","מסנן פחם נגד טעם, ריח ואבנית","מצב שבת למים קרים"]},
+  {name:"בר מים נועם 2 של אפיקים (שומר שבת)", img:"catalog/noam2/product.jpg", dark:true,
+   points:["מצב שבת אוטומטי, שעון שבת ל־20 שנה","מים חמים וקרים גם בשבת (עד 5.2 ליטר רותחים)","מים חמים, קרים ופושרים","מסך ענק וכפתורי טאץ'","כשרות בד\"ץ מהדרין ואישור המכון המדעי טכנולוגי להלכה"]},
+
 ];
 const g=document.getElementById('grid');
 products.forEach(p=>{
   const msg=encodeURIComponent('היי, אשמח לפרטים על '+p.name);
   const c=document.createElement('article');c.className='card';
-  c.innerHTML=`<div class="img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div><div class="body"><h2>${p.name}</h2><ul>${p.points.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="https://wa.me/972542083940?text=${msg}" target="_blank" rel="noopener">💬 לפרטים בוואטסאפ</a></div>`;
+  c.innerHTML=`<div class="img"${p.dark?' style="background:#000"':''}><img src="${p.img}" alt="${p.name}" loading="lazy"></div><div class="body"><h2>${p.name}</h2><ul>${p.points.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="https://wa.me/972542083940?text=${msg}" target="_blank" rel="noopener">💬 לפרטים בוואטסאפ</a></div>`;
   g.appendChild(c);
 });
 </script>
